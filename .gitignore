@@ -1,0 +1,151 @@
+# Xcode
+## User settings
+xcuserdata/
+
+## Build settings
+*.pbxuser
+!default.pbxuser
+*.mode1v3
+!default.mode1v3
+*.mode2v3
+!default.mode2v3
+*.perspectivev3
+!default.perspectivev3
+
+## Other
+*.xccheckout
+*.moved-aside
+DerivedData
+*.hmap
+*.ipa
+*.xcuserstate
+project.xcworkspace
+
+# Xcode 14+
+xcshareddata/WorkspaceSettings.xcsettings
+
+# CocoaPods
+## We recommend against adding the Pods directory to your .gitignore. However,
+## you should judge for yourself. For CocoaPods documentation see
+## https://guides.cocoapods.org/using/using-cocoapods.html#should-i-check-the-pods-directory-into-source-control
+Pods/
+
+# Carthage
+Carthage/Build/
+
+# Swift Package Manager
+.build/
+Packages/
+xcuserdata/
+
+# Flutter/Dart/Pub
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+
+# Android/IntelliJ
+## Built application files
+*.apk
+*.aab
+*.aar
+*.ap_
+*.dex
+*.jar
+*.war
+*.ear
+*.zip
+*.tar.gz
+*.rar
+
+## Gradle files
+.gradle/
+
+## Gradle build output
+build/
+
+## Signing files
+.keystore
+## Local configuration file (sdk path, etc)
+local.properties
+
+## Logs
+*.log
+*.iws
+*.swp
+*.swo
+*~
+
+## Android Studio Navigation editor temp files
+.navigation/
+
+## Android Studio captures folder
+captures/
+
+## IntelliJ
+*.iml
+*.ipr
+*.iws
+.idea/
+
+## NDK
+obj/
+
+# node.js
+## Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+.pnpm-debug.log*
+
+## Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+## Testing
+coverage/
+*.lcov
+.nyc_output
+
+## Production
+build/
+
+## Misc
+.DS_Store
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Debug files
+*.dSYM.zip
+*.dSYM
+
+# Release notes
+*.release
+
+# Temporary files created by the Xcode IDE
+*.orig
+
+# Backup files
+*.bak
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
