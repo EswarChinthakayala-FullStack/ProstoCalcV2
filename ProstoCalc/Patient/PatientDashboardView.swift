@@ -147,7 +147,7 @@ struct PatientDashboardView: View {
                         }
                     }
                 }
-                .sheet(isPresented: $showNotifications) {
+                .fullScreenCover(isPresented: $showNotifications) {
                     NotificationsView(userId: patientId, userType: "PATIENT")
                 }
                 .padding(.horizontal, 20)
@@ -181,118 +181,152 @@ struct PatientDashboardView: View {
                 .padding(.horizontal, 20)
                 
                 
-                // Health Trackers Access
+                // MARK: - Health Trackers Access Card
                 NavigationLink(destination: HealthTrackersDashboardView(patientId: patientId, patientName: patientData?["full_name"] as? String ?? "Patient")) {
-                    HStack(spacing: 20) {
-                        ZStack {
-                            Circle().fill(Color.orange.opacity(0.1)).frame(width: 50, height: 50)
-                            Image(systemName: "chart.xyaxis.line").foregroundColor(.orange).font(.system(size: 20))
+                    HStack(spacing: 0) {
+                        // 1. Signature Vertical Accent Bar (Progress Orange)
+                        Rectangle()
+                            .fill(
+                                LinearGradient(
+                                    colors: [.orange, .orange.opacity(0.7)],
+                                    startPoint: .top,
+                                    endPoint: .bottom
+                                )
+                            )
+                            .frame(width: 4.5)
+                        
+                        HStack(spacing: 16) {
+                            // 2. Icon Backdrop (Clinical Inner-Shadow Style)
+                            ZStack {
+                                RoundedRectangle(cornerRadius: 12)
+                                    .fill(Color.orange.opacity(0.08))
+                                    .frame(width: 48, height: 48)
+                                
+                                Image(systemName: "chart.xyaxis.line")
+                                    .font(.system(size: 18, weight: .bold))
+                                    .foregroundColor(.orange)
+                            }
+                            
+                            // 3. Clinical Typography
+                            VStack(alignment: .leading, spacing: 3) {
+                                Text("VITAL ANALYTICS")
+                                    .font(.system(size: 9, weight: .bold, design: .rounded))
+                                    .kerning(1.2)
+                                    .foregroundColor(.secondary.opacity(0.8))
+                                
+                                Text("Health Trackers")
+                                    .font(.system(size: 16, weight: .bold, design: .rounded))
+                                    .foregroundColor(.dentalDarkBlue)
+                                
+                                Text("Monitor progress & medical logs")
+                                    .font(.system(size: 11, weight: .medium))
+                                    .foregroundColor(.secondary.opacity(0.7))
+                            }
+                            
+                            Spacer()
+                            
+                            // 4. Action Indicator
+                            ZStack {
+                                Circle()
+                                    .fill(Color.gray.opacity(0.05))
+                                    .frame(width: 28, height: 28)
+                                
+                                Image(systemName: "chevron.right")
+                                    .font(.system(size: 10, weight: .black))
+                                    .foregroundColor(.orange.opacity(0.6))
+                            }
                         }
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text("HEALTH TRACKERS")
-                                .font(.system(size: 14, weight: .black))
-                                .foregroundColor(.dentalDarkBlue)
-                            Text("Monitor progress & medical logs")
-                                .font(.system(size: 11, weight: .bold))
-                                .foregroundColor(.secondary)
-                        }
-                        Spacer()
-                        Image(systemName: "chevron.right").font(.system(size: 14, weight: .bold)).foregroundColor(.gray.opacity(0.5))
+                        .padding(.vertical, 14)
+                        .padding(.horizontal, 16)
                     }
-                    .padding(20)
-                    .background(Color.white)
-                    .cornerRadius(24)
-                    .shadow(color: .black.opacity(0.04), radius: 15, y: 8)
+                    .background(
+                        ZStack {
+                            Color.white
+                            // Subtle internal gradient for depth
+                            LinearGradient(
+                                colors: [Color.orange.opacity(0.02), .clear],
+                                startPoint: .leading,
+                                endPoint: .trailing
+                            )
+                        }
+                    )
+                    .cornerRadius(16)
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 16)
+                            .stroke(Color.black.opacity(0.03), lineWidth: 1)
+                    )
+                    .shadow(color: Color.black.opacity(0.04), radius: 12, x: 0, y: 6)
                     .padding(.horizontal, 20)
                 }
+                .buttonStyle(.plain) // Removes default highlight to keep clinical look
                 
-                // NEW: Guided Mouth Exercise Trainer Access
-                NavigationLink(destination: ExerciseTrainerView(patientId: patientId)) {
-                    HStack(spacing: 20) {
-                        ZStack {
-                            Circle().fill(Color.green.opacity(0.1)).frame(width: 50, height: 50)
-                            Image(systemName: "figure.strengthtraining.functional").foregroundColor(.green).font(.system(size: 20))
-                        }
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text("THERAPY TRAINING")
-                                .font(.system(size: 14, weight: .black))
-                                .foregroundColor(.dentalDarkBlue)
-                            Text("Guided Mouth Exercises & Recovery")
-                                .font(.system(size: 11, weight: .bold))
-                                .foregroundColor(.secondary)
-                        }
-                        Spacer()
-                        ZStack {
-                            Capsule().fill(Color.green).frame(width: 50, height: 22)
-                            Text("LIVE")
-                                .font(.system(size: 9, weight: .black))
-                                .foregroundColor(.white)
-                        }
-                    }
-                    .padding(20)
-                    .background(Color.white)
-                    .cornerRadius(24)
-                    .shadow(color: .black.opacity(0.04), radius: 15, y: 8)
-                    .padding(.horizontal, 20)
-                }
                 
-                // Clinical Journey Hub Access
-                NavigationLink(destination: ClinicalHubWrapper(patientId: patientId)) {
-                    HStack(spacing: 20) {
-                        ZStack {
-                            Circle().fill(Color.purple.opacity(0.1)).frame(width: 50, height: 50)
-                            Image(systemName: "sparkles.rectangle.stack.fill").foregroundColor(.purple).font(.system(size: 20))
-                        }
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text("CLINICAL JOURNEY")
-                                .font(.system(size: 14, weight: .black))
-                                .foregroundColor(.dentalDarkBlue)
-                            Text("Track treatment, AI plans & history")
-                                .font(.system(size: 11, weight: .bold))
-                                .foregroundColor(.secondary)
-                        }
-                        Spacer()
-                        Image(systemName: "chevron.right").font(.system(size: 14, weight: .bold)).foregroundColor(.gray.opacity(0.5))
-                    }
-                    .padding(20)
-                    .background(Color.white)
-                    .cornerRadius(24)
-                    .shadow(color: .black.opacity(0.04), radius: 15, y: 8)
-                    .padding(.horizontal, 20)
-                }
+                
+                // MARK: - DASHBOARD ACCESS MODULES
 
-                // NEW: Medication Schedule Calendar Access
-                NavigationLink(destination: MedicationCalendarView(patientId: patientId)) {
-                    HStack(spacing: 20) {
-                        ZStack {
-                            Circle().fill(Color.blue.opacity(0.1)).frame(width: 50, height: 50)
-                            Image(systemName: "calendar.badge.clock").foregroundColor(.blue).font(.system(size: 20))
-                        }
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text("MEDICATION SCHEDULE")
-                                .font(.system(size: 14, weight: .black))
-                                .foregroundColor(.dentalDarkBlue)
-                            Text("View dose timings & history")
-                                .font(.system(size: 11, weight: .bold))
-                                .foregroundColor(.secondary)
-                        }
-                        Spacer()
-                        Image(systemName: "chevron.right").font(.system(size: 14, weight: .bold)).foregroundColor(.gray.opacity(0.5))
+                VStack(spacing: 16) {
+                    
+                    // 1. THERAPY TRAINING ACCESS (Green)
+                    NavigationLink(destination: ExerciseTrainerView(patientId: patientId)) {
+                        ClinicalModuleCard(
+                            title: "THERAPY TRAINING",
+                            subtitle: "Guided Mouth Exercises & Recovery",
+                            category: "ACTIVE REHAB",
+                            icon: "figure.strengthtraining.functional",
+                            color: .green,
+                            showLiveBadge: true
+                        )
                     }
-                    .padding(20)
-                    .background(Color.white)
-                    .cornerRadius(24)
-                    .shadow(color: .black.opacity(0.04), radius: 15, y: 8)
-                    .padding(.horizontal, 20)
-                }
-                
-                // Dossier & Radar Nodes
-                LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 18) {
-                    Button(action: { selectedTab = 1 }) {
-                        ClinicalNodeItem(icon: "mappin.and.ellipse", title: "Clinic Radar", color: .blue)
-                    }
+
+                    // 2. CLINICAL JOURNEY HUB (Purple)
                     NavigationLink(destination: ClinicalHubWrapper(patientId: patientId)) {
-                        ClinicalNodeItem(icon: "clipboard.fill", title: "Treatment Plan", color: .cyan)
+                        ClinicalModuleCard(
+                            title: "CLINICAL JOURNEY",
+                            subtitle: "Track treatment, AI plans & history",
+                            category: "PATIENT RECORDS",
+                            icon: "sparkles.rectangle.stack.fill",
+                            color: .purple
+                        )
+                    }
+
+                    // 3. MEDICATION SCHEDULE (Blue)
+                    NavigationLink(destination: MedicationCalendarView(patientId: patientId)) {
+                        ClinicalModuleCard(
+                            title: "MEDICATION SCHEDULE",
+                            subtitle: "View dose timings & history",
+                            category: "PHARMA LOGS",
+                            icon: "calendar.badge.clock",
+                            color: .blue
+                        )
+                    }
+                }
+                .padding(.horizontal, 20)
+
+                // MARK: - REUSABLE CLINICAL MODULE COMPONENT
+            
+                // MARK: - DOSSIER & RADAR NODES
+                LazyVGrid(columns: [GridItem(.flexible(), spacing: 16), GridItem(.flexible(), spacing: 16)], spacing: 16) {
+                    
+                    // Clinic Radar Node
+                    Button(action: { selectedTab = 1 }) {
+                        ClinicalNodeItem(
+                            icon: "mappin.and.ellipse",
+                            title: "Clinic Radar",
+                            subtitle: "SECURE GEOLOCATION",
+                            color: .blue,
+                            badge: "LIVE"
+                        )
+                    }
+                    
+                    // Treatment Plan Node
+                    NavigationLink(destination: ClinicalHubWrapper(patientId: patientId)) {
+                        ClinicalNodeItem(
+                            icon: "doc.text.fill.viewfinder",
+                            title: "Review Plan",
+                            subtitle: "AI MANAGED PLAN",
+                            color: .cyan,
+                            badge: "PROSTO"
+                        )
                     }
                 }
                 .padding(.horizontal, 20)
@@ -398,6 +432,93 @@ struct PatientDashboardView: View {
 
 }
 
+struct ClinicalModuleCard: View {
+    let title: String
+    let subtitle: String
+    let category: String
+    let icon: String
+    let color: Color
+    var showLiveBadge: Bool = false
+    
+    var body: some View {
+        HStack(spacing: 0) {
+            // Signature Vertical Status Bar
+            Rectangle()
+                .fill(LinearGradient(colors: [color, color.opacity(0.7)], startPoint: .top, endPoint: .bottom))
+                .frame(width: 4.5)
+            
+            HStack(spacing: 16) {
+                // Clinical Icon Backdrop
+                ZStack {
+                    RoundedRectangle(cornerRadius: 12)
+                        .fill(color.opacity(0.08))
+                        .frame(width: 48, height: 48)
+                    
+                    Image(systemName: icon)
+                        .font(.system(size: 18, weight: .bold))
+                        .foregroundColor(color)
+                }
+                
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(category)
+                        .font(.system(size: 9, weight: .bold, design: .rounded))
+                        .kerning(1.2)
+                        .foregroundColor(.secondary.opacity(0.8))
+                    
+                    Text(title)
+                        .font(.system(size: 15, weight: .bold, design: .rounded))
+                        .foregroundColor(.dentalDarkBlue)
+                    
+                    Text(subtitle)
+                        .font(.system(size: 11, weight: .medium))
+                        .foregroundColor(.secondary.opacity(0.7))
+                }
+                
+                Spacer()
+                
+                if showLiveBadge {
+                    // Refined "LIVE" Clinical Badge
+                    HStack(spacing: 4) {
+                        Circle().fill(.white).frame(width: 4, height: 4)
+                        Text("LIVE")
+                            .font(.system(size: 8, weight: .black))
+                    }
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 4)
+                    .background(Capsule().fill(Color.green))
+                    .foregroundColor(.white)
+                } else {
+                    // Standard Action Indicator
+                    ZStack {
+                        Circle()
+                            .fill(Color.gray.opacity(0.05))
+                            .frame(width: 28, height: 28)
+                        
+                        Image(systemName: "chevron.right")
+                            .font(.system(size: 10, weight: .black))
+                            .foregroundColor(color.opacity(0.6))
+                    }
+                }
+            }
+            .padding(.vertical, 14)
+            .padding(.horizontal, 16)
+        }
+        .background(
+            ZStack {
+                Color.white
+                LinearGradient(colors: [color.opacity(0.02), .clear], startPoint: .leading, endPoint: .trailing)
+            }
+        )
+        .cornerRadius(16)
+        .overlay(
+            RoundedRectangle(cornerRadius: 16)
+                .stroke(Color.black.opacity(0.03), lineWidth: 1)
+        )
+        .shadow(color: Color.black.opacity(0.04), radius: 12, x: 0, y: 6)
+    }
+}
+
+
 struct TabItem: View {
     let icon: String
     let title: String
@@ -491,32 +612,67 @@ struct AssignedDoctorCard: View {
 struct ClinicalNodeItem: View {
     let icon: String
     let title: String
+    let subtitle: String
     let color: Color
+    var badge: String? = nil
     
     var body: some View {
-        VStack(spacing: 16) {
-            ZStack {
-                Circle()
-                    .fill(color.opacity(0.08))
-                    .frame(width: 56, height: 56)
-                Image(systemName: icon)
-                    .font(.system(size: 22, weight: .semibold))
-                    .foregroundColor(color)
+        VStack(alignment: .leading, spacing: 14) {
+            // Top Row: Icon and the Signature Theme Bar
+            HStack(alignment: .top) {
+                ZStack {
+                    Circle()
+                        .fill(color.opacity(0.12))
+                        .frame(width: 32, height: 32)
+                    
+                    Image(systemName: icon)
+                        .font(.system(size: 14, weight: .bold))
+                        .foregroundColor(color)
+                }
+                
+                Spacer()
+                
+                // The "Theme Bar" from your screenshot (top right)
+                RoundedRectangle(cornerRadius: 2)
+                    .fill(color.opacity(0.3))
+                    .frame(width: 20, height: 3.5)
             }
-            Text(title.uppercased())
-                .font(.system(size: 11, weight: .black))
-                .tracking(1)
-                .foregroundColor(.dentalDarkBlue)
+            
+            // Text Stack: Large Bold Title + Micro Label
+            VStack(alignment: .leading, spacing: 4) {
+                Text(title)
+                    .font(.system(size: 16, weight: .bold, design: .rounded))
+                    .foregroundColor(Color(red: 0.05, green: 0.05, blue: 0.15)) // Deep Midnight Blue
+                
+                HStack(spacing: 4) {
+                    Text(subtitle.uppercased())
+                        .font(.system(size: 8, weight: .black))
+                        .kerning(1.0)
+                        .foregroundColor(.secondary.opacity(0.7))
+                    
+                    if let badge = badge {
+                        Text("• \(badge)")
+                            .font(.system(size: 8, weight: .black))
+                            .foregroundColor(color)
+                    }
+                }
+            }
         }
-        .frame(maxWidth: .infinity)
-        .padding(.vertical, 24)
-        .background(Color.white.opacity(0.8))
-        .cornerRadius(28)
-        .overlay(RoundedRectangle(cornerRadius: 28).stroke(Color.white, lineWidth: 1))
-        .shadow(color: .black.opacity(0.02), radius: 10, y: 5)
+        .padding(16)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(
+            RoundedRectangle(cornerRadius: 24)
+                .fill(Color.white)
+        )
+        // Thin professional border instead of heavy shadows
+        .overlay(
+            RoundedRectangle(cornerRadius: 24)
+                .stroke(Color.black.opacity(0.04), lineWidth: 1)
+        )
+        // Soft ambient lift
+        .shadow(color: Color.black.opacity(0.02), radius: 8, x: 0, y: 4)
     }
 }
-
 
 struct DoctorDetailView: View {
     @Environment(\.dismiss) var dismiss

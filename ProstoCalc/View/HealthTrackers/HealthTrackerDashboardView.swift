@@ -859,14 +859,7 @@ struct HealthTrackersDashboardView: View {
                             .font(.system(size: 20, weight: .bold, design: .rounded))
                             .foregroundColor(.dentalDarkBlue)
                         
-                        HStack {
-                            Text("Health Compliance:")
-                                .font(.system(size: 12, weight: .medium))
-                                .foregroundColor(.secondary)
-                            Text("\(complianceScore)%")
-                                .font(.system(size: 14, weight: .black))
-                                .foregroundColor(.green)
-                        }
+               
                     }
                     
                     Spacer()
